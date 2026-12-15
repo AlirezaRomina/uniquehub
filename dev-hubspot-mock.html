@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dev: HubSpot stand-in</title>
+<!--
+  DEVELOPMENT ONLY. Not part of the extension (the manifest never loads it).
+
+  A rough stand-in for the HubSpot inbox that runs the REAL pipeline:
+  engine.js (recoloring) + core.js + bridge.js (state hand-off, pane tagger)
+  + theme.css. Unlike preview.html, nothing here uses the --ie-* variables:
+  the page is styled like HubSpot (white, orange, hashed class names, inline
+  greys) and the extension has to recolor it, exactly as on the real site.
+
+  Use it to test engine.js / bridge.js / theme.css changes without touching
+  HubSpot:  python3 -m http.server 8765  then open
+  http://localhost:8765/dev-hubspot-mock.html next to options.html.
+  Both share the same saved state, so edits in the manager show up here live.
+-->
+<style>
+  /* "HubSpot's" own styles: hashed class names, literal colors, tokens */
+  :root { --hs-brand-primary: #ff7a59; --hs-text-color: #33475b; --hs-font-family: "Lexend Deca", Helvetica, Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: #f5f8fa; color: #33475b; font: 13px/1.45 "Lexend Deca", Helvetica, Arial, sans-serif; display: grid; grid-template: 44px 1fr / 56px 1fr; }
+  .sc-a1 { grid-column: 1 / -1; background: #2d3e50; color: #fff; display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+  .sc-a2 { background: #2d3e50; }
+  .sc-b1 { overflow: auto hidden; min-width: 0; }
+  .sc-b2 { display: flex; flex-direction: row; height: 100%; }
+  .sc-c1 { position: relative; width: 180px; flex: none; padding: 12px; }
+  .sc-c2 { display: flex; flex-direction: row; flex: 1; min-width: 0; position: relative; }
+  .sc-c3 { position: relative; display: flex; flex-direction: row; width: 280px; flex: none; }
+  .sc-c4 { display: flex; flex-direction: column; background: #fff; flex: 1; min-width: 0; }
+  .sc-c5 { width: 4px; background: #eaf0f6; }
+  .sc-d1 { flex: 1; min-width: 0; }
+  .sc-d2 { height: 60px; padding: 10px 16px; background: #fff; border-bottom: 1px solid #cbd6e2; display: flex; justify-content: space-between; align-items: center; }
+  .sc-d3 { display: flex; flex-direction: row; height: calc(100% - 60px); }
+  .sc-e1 { flex: 1; min-width: 300px; overflow: hidden; display: flex; flex-direction: column; }
+  .sc-e2 { position: relative; width: 300px; flex: none; }
+  .sc-e3 { position: absolute; inset: 0; overflow: auto; background: #fff; padding: 14px; }
+  .sc-f1 { padding: 10px 12px; border-bottom: 1px solid #dfe3eb; background: #fff; }
+  .sc-f1.sel { background: #e5f5f8; }
+  .sc-g1 { flex: 1; padding: 14px 16px; background: #fff; }
+  .sc-g2 { background: #f5f8fa; border-radius: 8px; padding: 8px 11px; margin-bottom: 8px; max-width: 70%; }
+  .sc-g3 { border-top: 1px solid #cbd6e2; padding: 10px 16px; background: #fff; }
+  .sc-h1 { background: #ff7a59; color: #fff; border: 1px solid #ff7a59; border-radius: 3px; padding: 6px 14px; font: inherit; }
+  .sc-h2 { background: #fff; color: #ff7a59; border: 1px solid #ff7a59; border-radius: 3px; padding: 6px 14px; font: inherit; }
+  .sc-i1 { color: #f2545b; } .sc-i2 { color: #00bda5; } .sc-i3 { color: #0091ae; }
+  .sc-i4 { background: #fdedee; color: #d94c53; border: 1px solid #f2545b; padding: 1px 7px; border-radius: 3px; }
+  .sc-i5 { background: #e5f8f6; color: #00a38d; border: 1px solid #00bda5; padding: 1px 7px; border-radius: 3px; }
+  .sc-j1 { position: fixed; left: 250px; top: 110px; width: 180px; background: #fff; border: 1px solid #cbd6e2; border-radius: 3px; padding: 6px; }
+  .sc-j2 { position: fixed; left: 50%; top: 45%; translate: -50% -50%; width: 340px; background: #fff; border: 1px solid #cbd6e2; padding: 18px; }
+  .sc-j3 { position: fixed; right: 330px; top: 108px; background: #33475b; color: #fff; padding: 4px 9px; border-radius: 3px; font-size: 11px; }
+  iframe.toast { position: fixed; right: 12px; top: 52px; width: 300px; height: 84px; border: 0; }
+  /* toast frame mode */
+  html.is-toast, html.is-toast body { background: transparent; display: block; height: auto; }
+  html.is-toast body > :not(.sc-k1) { display: none; }
+  .sc-k1 { display: none; margin: 8px; background: #fff; border: 1px solid #cbd6e2; border-left: 3px solid #ff7a59; border-radius: 3px; padding: 10px 12px; }
+  html.is-toast .sc-k1 { display: block; }
+</style>
+<script>if (location.search === '?toast') document.documentElement.classList.add('is-toast');</script>
+<script src="engine.js"></script>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div class="sc-a1" data-test-id="hs-global-toolbar"><b>HubSpot stand-in</b><span>top bar</span></div>
+  <div class="sc-a2" data-test-id="hs-vertical-nav"></div>
+  <div class="sc-b1" data-test-id="inbox-container">
+    <div class="sc-b2">
+      <div class="sc-c1" data-test-id="view-sidebar-collapsed-container">
+        <b>Support Inbox</b><br><span class="sc-i2">● You're available</span>
+        <p>Unassigned 7<br>Assigned to me 13<br>Spam <span class="sc-i1">2</span></p>
+      </div>
+      <div class="sc-c2">
+        <div class="sc-c3">
+          <div class="sc-c4">
+            <div data-test-id="selenium-test-marker-thread-list">
+              <div class="sc-f1 sel"><b>Jordan Lee</b><br>The photos are merged in Bedroom 2.</div>
+              <div class="sc-f1"><b>Sam Patel</b><br>Hi, thanks again for the help</div>
+              <div class="sc-f1"><b>Mia Chen</b><br>Hi team, hope you're all well</div>
+            </div>
+          </div>
+          <div class="sc-c5" data-test-id="sidebar-resize-handle"></div>
+        </div>
+        <div class="sc-d1">
+          <div class="sc-d2"><b>Jordan Lee</b><button class="sc-h2" data-button-use="secondary">Close conversation</button></div>
+          <div class="sc-d3">
+            <section class="sc-e1">
+              <div class="sc-g1">
+                <div class="sc-g2">Is there a fast way to move the photos?</div>
+                <div class="sc-g2">Yes, <a class="sc-i3" href="#">see this guide</a>.</div>
+                <p><span class="sc-i4">Urgent</span> <span class="sc-i5">Closed</span> <span class="sc-i1">Error text</span> <span class="sc-i2">Success text</span></p>
+              </div>
+              <div class="sc-g3">
+                <div class="ProseMirror" data-test-id="rte-content" contenteditable="true" style="white-space: pre-wrap; font-size: 11pt; color: rgb(68, 68, 68);"><p><span style="color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);">Typed reply text (inline grey from HubSpot)</span> <span style="color: rgb(200, 30, 30);">deliberately red</span></p></div>
+                <button class="sc-h1" data-button-use="primary">Send</button>
+              </div>
+            </section>
+            <div class="sc-e2">
+              <div class="sc-e3"><b class="sc-i3">Jordan Lee</b><p>Harbour Realty<br>jordan@harbourrealty.example</p><button class="sc-h2" data-button-use="tertiary">Create ticket</button></div>
+              <div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sc-j1" role="menu"><div role="menuitem">Open</div><div role="menuitem">Closed</div></div>
+  <div class="sc-j3" role="tooltip">Tooltip</div>
+  <div class="sc-j2" role="dialog" aria-label="Dialog"><b>Dialog</b><p>Move this conversation?</p><button class="sc-h1" data-button-use="primary">Move</button></div>
+  <div class="sc-k1"><b>New conversation</b><br>Sam Patel replied</div>
+  <script>if (location.search !== '?toast') { const f = document.createElement('iframe'); f.className = 'toast'; f.src = '?toast'; f.title = 'Toast frame'; document.body.append(f); }</script>
+  <script src="core.js"></script>
+  <script>window.IE_SKIN.registerFonts(document);</script>
+  <script src="bridge.js"></script>
+  <script>
+    // HubSpot adds rules later through insertRule: the engine must recolor those too
+    setTimeout(() => {
+      const s = document.createElement('style'); document.head.append(s);
+      s.sheet.insertRule('.sc-late { background: #ffffff; color: #ff7a59; padding: 2px 6px; }', 0);
+      const d = document.createElement('span'); d.className = 'sc-late'; d.textContent = 'late rule'; document.querySelector('.sc-a1').append(d);
+    }, 800);
+  </script>
+</body>
+</html>

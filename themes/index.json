@@ -1,0 +1,13 @@
+{
+  "default": "sage",
+  "templates": [
+    "sage",
+    "matrix",
+    "cyberpunk",
+    "minimal-3d",
+    "midnight",
+    "terminal",
+    "paper",
+    "ocean"
+  ]
+}

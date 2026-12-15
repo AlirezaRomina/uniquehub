@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HubSpot Skin preview</title>
+<!-- A mock of the HubSpot inbox for the template manager. It carries the same
+     hooks the real page has (data-test-id, data-ie-pane, roles, .ProseMirror,
+     data-button-use), and loads the real theme.css plus the template's own
+     theme.css, so what you see here is styled by the same rules as HubSpot. -->
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="preview.css">
+<style id="ie-skin-vars"></style>
+<style id="ie-skin-tpl"></style>
+</head>
+<body>
+  <header class="mk-top" data-test-id="hs-global-toolbar">
+    <span class="mk-logo" aria-hidden="true"></span>
+    <span class="mk-search">Search HubSpot</span>
+    <span class="mk-grow"></span>
+    <span class="mk-ico"></span><span class="mk-ico"></span><span class="mk-ico"></span>
+    <span class="mk-avatar">AR</span>
+  </header>
+  <nav class="mk-nav" data-test-id="hs-vertical-nav" aria-label="Mock navigation">
+    <i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i>
+  </nav>
+
+  <main class="mk-inbox" data-test-id="inbox-container">
+    <section class="mk-pane mk-views" data-ie-pane="views">
+      <h2>Support Inbox</h2>
+      <div class="mk-status"><span class="mk-dot ok"></span>You're available</div>
+      <div class="mk-view on"><span>Unassigned</span><span>7</span></div>
+      <div class="mk-view"><span>Assigned to me</span><span>13</span></div>
+      <div class="mk-view"><span>All open</span><span>121</span></div>
+      <div class="mk-sep"></div>
+      <div class="mk-view"><span>Chat</span><span>79</span></div>
+      <div class="mk-view"><span>Email</span><span>42</span></div>
+      <div class="mk-view"><span>Forms</span><span>3</span></div>
+      <div class="mk-view"><span>Spam</span><span class="mk-danger">2</span></div>
+    </section>
+
+    <section class="mk-pane mk-list" data-ie-pane="list">
+      <div class="mk-filters">
+        <button class="mk-btn sm" data-button-use="tertiary-light" id="mk-filter" type="button">Open ▾</button>
+        <span class="mk-muted">Newest</span>
+      </div>
+      <div class="mk-item on"><div class="mk-who"><span><span class="mk-dot ok"></span>Jordan Lee</span><small>Now</small></div><div class="mk-subj">Live chat</div><div class="mk-snip">The photos are merged in Bedroom 2.</div></div>
+      <div class="mk-item"><div class="mk-who"><span>Sam Patel</span><small>2h</small></div><div class="mk-subj">Re: Report question</div><div class="mk-snip">Hi, thanks again for the help yesterday</div></div>
+      <div class="mk-item"><div class="mk-who"><span>Mia Chen</span><small>20h</small></div><div class="mk-subj">Entry report</div><div class="mk-snip">Hi team, hope you're all well. I wanted</div></div>
+      <div class="mk-item"><div class="mk-who"><span>Tom Brooks</span><small>9 Dec</small></div><div class="mk-subj">Request for access</div><div class="mk-snip">Could you add a new user for our office</div></div>
+      <div class="mk-item"><div class="mk-who"><span>Priya Nair</span><small>8 Dec</small></div><div class="mk-subj">Invoice copy</div><div class="mk-snip">Would you be able to resend the invoice</div></div>
+    </section>
+
+    <section class="mk-pane mk-conv" data-ie-pane="conv">
+      <div class="mk-hd">
+        <div><b>Jordan Lee</b><small>Property Manager · Harbour Realty</small></div>
+        <button class="mk-btn" data-button-use="secondary" type="button">✓ Close conversation</button>
+      </div>
+      <div class="mk-msgs">
+        <div class="mk-m"><small>Jordan Lee · 1:35 PM</small>Is there a fast way to move the photos from bedroom 2 to bedroom 3?</div>
+        <div class="mk-m me"><small>You · 1:36 PM</small>Yes, open the inspection on the iPad and drag them across. Here is <a href="#" tabindex="-1">a short guide</a>.</div>
+        <div class="mk-m"><small>Jordan Lee · 1:36 PM</small>Perfect, thank you!</div>
+        <div class="mk-m note"><small>Comment · only your team sees this</small>Following up with a how-to email tomorrow.</div>
+      </div>
+      <div class="mk-compose">
+        <div class="mk-tabs" role="tablist" aria-label="Reply type">
+          <button role="tab" aria-selected="true" data-mode="chat" type="button">Live Chat</button>
+          <button role="tab" aria-selected="false" data-mode="comment" type="button">Comment</button>
+        </div>
+        <!-- same inline grey HubSpot writes on its editor: theme.css must override it -->
+        <div class="ProseMirror" data-test-id="rte-content" style="white-space: pre-wrap; font-size: 11pt; color: rgb(68, 68, 68);"><p><span style="color: rgb(68, 68, 68);">Happy to help. Anything else I can check for you?</span></p></div>
+        <div class="mk-send">
+          <span class="mk-muted">B &nbsp;<i>I</i> &nbsp;<u>U</u> &nbsp;⌁ Insert</span>
+          <button class="mk-btn primary" data-button-use="primary" type="button">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mk-pane mk-side" data-ie-pane="side">
+      <div class="mk-name">Jordan Lee</div>
+      <div class="mk-small">Harbour Realty</div>
+      <div class="mk-lbl">Email</div><div class="mk-small">jordan@harbourrealty.example</div>
+      <div class="mk-lbl">Phone</div><a href="#" tabindex="-1" class="mk-small">0400 000 000</a>
+      <div class="mk-lbl">Contact role</div><div><span class="mk-chip">PM</span><span class="mk-chip">Team lead</span></div>
+      <div class="mk-lbl">Ticket</div>
+      <div class="mk-ticket"><span class="mk-dot ok"></span>Photos question <span class="mk-tag ok">Closed</span></div>
+      <div class="mk-ticket"><span class="mk-dot bad"></span>Sync failed <span class="mk-tag bad">Urgent</span></div>
+      <button class="mk-btn sm" data-button-use="tertiary" type="button">Create ticket</button>
+    </section>
+  </main>
+
+  <!-- overlays: shown in the "Menus and dialogs" scene -->
+  <div class="mk-overlays" aria-hidden="true">
+    <div class="mk-menu" role="menu">
+      <div role="menuitem" class="on">Open</div>
+      <div role="menuitem">Closed</div>
+      <div role="menuitem">Sent</div>
+      <div role="menuitem">Spam</div>
+    </div>
+    <div class="mk-tip" role="tooltip">Close conversation (⌘ ⇧ E)</div>
+    <div class="mk-toast">
+      <b>New conversation</b>
+      <span>Sam Patel replied to "Report question"</span>
+      <a href="#" tabindex="-1">View</a>
+    </div>
+    <div class="mk-scrim"></div>
+    <div class="mk-dialog" role="dialog" aria-label="Mock dialog">
+      <h3>Move conversation</h3>
+      <p>Choose the inbox this conversation should move to.</p>
+      <div class="mk-field">Support Inbox ▾</div>
+      <div class="mk-actions">
+        <button class="mk-btn primary" data-button-use="primary" type="button" tabindex="-1">Move</button>
+        <button class="mk-btn" data-button-use="secondary" type="button" tabindex="-1">Cancel</button>
+        <span class="mk-grow"></span>
+        <a href="#" tabindex="-1" class="mk-danger">Delete</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="core.js"></script>
+  <script src="preview.js"></script>
+</body>
+</html>

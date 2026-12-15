@@ -1,0 +1,66 @@
+/* Cyberpunk: template-specific styling.
+ * Colors, the notched cards, the edge glow and the grid texture all come
+ * from theme.json through the shared theme.css. This file adds the parts
+ * only this template has. Everything is scoped to the template id, so it
+ * also applies to "my templates" based on Cyberpunk.
+ */
+
+/* Two soft neon pools behind the cards, visible in the gaps. */
+html[data-ie-theme="cyberpunk"]:not([data-ie-frame]) body {
+  background:
+    radial-gradient(1100px 520px at 88% -8%, color-mix(in srgb, var(--ie-accent) 16%, transparent), transparent 62%),
+    radial-gradient(900px 520px at -6% 108%, color-mix(in srgb, var(--ie-accent-2) 14%, transparent), transparent 62%),
+    var(--ie-canvas) !important;
+  background-attachment: fixed !important;
+}
+html[data-ie-theme="cyberpunk"][data-ie-cards] [data-test-id="inbox-container"] {
+  background: transparent !important;
+}
+
+/* Card surface: a faint diagonal sheen from the top-left cut. */
+html[data-ie-theme="cyberpunk"] [data-ie-pane] {
+  --ie-panel-fill: linear-gradient(135deg, color-mix(in srgb, var(--ie-accent) 7%, var(--ie-panel)), var(--ie-panel) 180px);
+}
+
+/* Neon rails on the top bar and the nav. */
+html[data-ie-theme="cyberpunk"] [data-test-id="hs-global-toolbar"] {
+  border-bottom: 1px solid color-mix(in srgb, var(--ie-accent-2) 70%, transparent) !important;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--ie-accent-2) 28%, transparent);
+}
+html[data-ie-theme="cyberpunk"] [data-test-id="hs-vertical-nav"] {
+  border-right: 1px solid color-mix(in srgb, var(--ie-accent) 60%, transparent) !important;
+}
+
+/* Buttons: small notch, a little tracking. No effects on the label itself. */
+html[data-ie-theme="cyberpunk"] :is([data-button-use="primary"], [data-button-use="secondary"], [data-button-use="tertiary"]) {
+  border-radius: 0 !important;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  letter-spacing: 0.04em;
+}
+
+/* Menus and dialogs get a thin neon frame on top of their shadow. */
+html[data-ie-theme="cyberpunk"] :is([role="dialog"], [role="menu"], [role="listbox"]) {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ie-accent-2) 55%, transparent),
+    0 0 26px color-mix(in srgb, var(--ie-accent) 22%, transparent),
+    var(--ie-overlay-shadow) !important;
+}
+
+/* Flicker: the top bar's neon rail dips like a tired tube, a few frames
+ * every 11 seconds. It only touches the rail's glow, never text, and only
+ * runs with "Animated accents" on and no reduced-motion preference. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-ie-theme="cyberpunk"][data-ie-motion] [data-test-id="hs-global-toolbar"] {
+    animation: ie-cyberpunk-rail 11s linear infinite;
+  }
+}
+@keyframes ie-cyberpunk-rail {
+  0%, 91%, 93.5%, 96%, 100% {
+    box-shadow: 0 0 18px color-mix(in srgb, var(--ie-accent-2) 28%, transparent);
+    border-bottom-color: color-mix(in srgb, var(--ie-accent-2) 70%, transparent);
+  }
+  92%, 95% {
+    box-shadow: 0 0 6px color-mix(in srgb, var(--ie-accent-2) 10%, transparent);
+    border-bottom-color: color-mix(in srgb, var(--ie-accent-2) 30%, transparent);
+  }
+}

@@ -1,0 +1,194 @@
+/* HubSpot Skin: shared layout and effects layer, used by every template.
+ *
+ * All values come from the active theme through engine.js:
+ *   --ie-* variables      (themeVars in core.js)
+ *   data-ie-* attributes  (themeAttrs in core.js) on <html>
+ * Everything here only applies while <html data-ie-theme="..."> is set, so
+ * "Off" removes it all. Template-specific styling does not belong here: it
+ * goes in themes/<id>/theme.css, scoped under html[data-ie-theme="<id>"].
+ *
+ * Rules of the road (see CLAUDE.md): never target HubSpot's hashed class
+ * names. Use data-test-id, the data-ie-pane labels from bridge.js, ARIA
+ * roles, ids. Font faces live in fonts/fonts.css.
+ */
+
+/* ---- canvas + type ---------------------------------------------------- */
+/* color-scheme is set in every frame so embedded frames (like the
+ * notification toasts) match the page; when they differ, Chrome paints an
+ * opaque white backdrop behind the frame. */
+html[data-ie-theme] {
+  color-scheme: var(--ie-scheme);
+}
+html[data-ie-theme]:not([data-ie-frame]),
+html[data-ie-theme]:not([data-ie-frame]) body {
+  background: var(--ie-canvas) !important;
+}
+html[data-ie-theme] body {
+  font-family: var(--ie-font) !important;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-ie-frame] {
+  background: transparent !important;
+}
+html[data-ie-theme] button,
+html[data-ie-theme] input,
+html[data-ie-theme] textarea,
+html[data-ie-theme] select {
+  font-family: var(--ie-font);
+}
+
+/* ---- small touches ---------------------------------------------------- */
+html[data-ie-theme] ::selection {
+  background: var(--ie-accent);
+  color: var(--ie-canvas);
+}
+html[data-ie-theme] *:focus-visible {
+  outline: 2px solid var(--ie-accent-2, var(--ie-accent)) !important;
+  outline-offset: 2px;
+}
+
+/* ---- top bar + left nav ----------------------------------------------- */
+html[data-ie-theme] [data-test-id="hs-global-toolbar"] {
+  background: var(--ie-shell) !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--ie-shell-text) 8%, transparent);
+}
+html[data-ie-theme] [data-test-id="hs-vertical-nav"] {
+  background: var(--ie-shell) !important;
+  border-right: 1px solid color-mix(in srgb, var(--ie-shell-text) 8%, transparent);
+}
+
+/* ---- bento inbox: every pane becomes its own card ----------------------
+ * Panes are labeled by the tagger in bridge.js. Each pane gets a transparent
+ * border as wide as the gap, so the canvas shows between the cards. The card
+ * itself is the pane's padding box. That border area is also where the
+ * card's shadow or neon edge is painted (the --ie-ring-* colors), as
+ * background layers: four edge strips and four corner arcs. A real
+ * box-shadow would land outside the gap, and a pseudo-element would need the
+ * pane to be positioned, which shifts HubSpot's own absolutely placed parts.
+ *
+ * A template can change the card surface by setting --ie-panel-fill (any
+ * background image) on [data-ie-pane].
+ */
+html[data-ie-cards] [data-test-id="inbox-container"] {
+  background: var(--ie-canvas) !important;
+}
+html[data-ie-cards] [data-ie-pane] {
+  --_g: var(--ie-gap, 6px);
+  --_r: var(--ie-radius, 20px);
+  --_c: calc(var(--_g) + var(--_r));
+  --_edge: calc(100% - 2 * var(--_c));
+  box-sizing: border-box;
+  border: var(--_g) solid transparent !important;
+  border-radius: var(--_c);
+  overflow: hidden;
+  background:
+    var(--ie-panel-fill, linear-gradient(var(--ie-panel), var(--ie-panel))) padding-box,
+    radial-gradient(circle at 100% 100%, var(--ie-ring-tl) var(--_r), transparent var(--_c)) 0 0 / var(--_c) var(--_c) no-repeat border-box,
+    radial-gradient(circle at 0 100%, var(--ie-ring-tr) var(--_r), transparent var(--_c)) 100% 0 / var(--_c) var(--_c) no-repeat border-box,
+    radial-gradient(circle at 100% 0, var(--ie-ring-bl) var(--_r), transparent var(--_c)) 0 100% / var(--_c) var(--_c) no-repeat border-box,
+    radial-gradient(circle at 0 0, var(--ie-ring-br) var(--_r), transparent var(--_c)) 100% 100% / var(--_c) var(--_c) no-repeat border-box,
+    linear-gradient(to top, var(--ie-ring-t), transparent) var(--_c) 0 / var(--_edge) var(--_g) no-repeat border-box,
+    linear-gradient(to bottom, var(--ie-ring-b), transparent) var(--_c) 100% / var(--_edge) var(--_g) no-repeat border-box,
+    linear-gradient(to left, var(--ie-ring-l), transparent) 0 var(--_c) / var(--_g) var(--_edge) no-repeat border-box,
+    linear-gradient(to right, var(--ie-ring-r), transparent) 100% var(--_c) / var(--_g) var(--_edge) no-repeat border-box
+    !important;
+}
+
+/* Card outline. An outline pulled inside the gap paints above the pane's
+ * content, so HubSpot's own backgrounds can't cover it. */
+html[data-ie-cards][data-ie-outline] [data-ie-pane] {
+  outline: var(--ie-bw) solid var(--ie-edge-line) !important;
+  outline-offset: calc(-1 * (var(--ie-gap) + var(--ie-bw)));
+}
+
+/* Notched corners: top-left and bottom-right are cut at 45 degrees. The cut
+ * is the corner size, measured on the card (hence the two gaps added). */
+html[data-ie-cards][data-ie-corners="notched"] [data-ie-pane] {
+  --_r: 0px;
+  --_n: calc(var(--ie-radius) + 2 * var(--ie-gap));
+  clip-path: polygon(var(--_n) 0, 100% 0, 100% calc(100% - var(--_n)), calc(100% - var(--_n)) 100%, 0 100%, 0 var(--_n));
+}
+
+/* ---- depth: menus, dialogs and tooltips float above the page ------------ */
+html[data-ie-elev] :is([role="dialog"], [role="menu"], [role="listbox"], [role="tooltip"]) {
+  box-shadow: var(--ie-overlay-shadow) !important;
+}
+
+/* ---- effects ----------------------------------------------------------- */
+html[data-ie-glow] body {
+  text-shadow: 0 0 6px var(--ie-glow-color);
+}
+html[data-ie-glow] img,
+html[data-ie-glow] video {
+  text-shadow: none;
+}
+
+/* Scanlines and textures are fixed overlays above the page. They ignore the
+ * mouse and only run in the top frame (it already covers embedded frames). */
+html[data-ie-scan]:not([data-ie-frame])::after,
+html[data-ie-texture]:not([data-ie-frame])::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483647;
+}
+html[data-ie-scan]:not([data-ie-frame])::after {
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / var(--ie-scan, 0.16)) 2px 3px);
+}
+html[data-ie-texture="grid"]:not([data-ie-frame])::before {
+  --_l: color-mix(in srgb, var(--ie-accent-2) 7%, transparent);
+  background:
+    linear-gradient(to right, var(--_l) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(to bottom, var(--_l) 1px, transparent 1px) 0 0 / 32px 32px;
+}
+/* Grain: sparse specks on tiles of different prime sizes, so they never
+ * line up into a visible lattice. */
+html[data-ie-texture="noise"]:not([data-ie-frame])::before {
+  --_d: color-mix(in srgb, var(--ie-text) 7%, transparent);
+  background:
+    radial-gradient(circle at 22% 31%, var(--_d) 0 0.55px, transparent 0.95px) 0 0 / 7px 7px,
+    radial-gradient(circle at 68% 74%, var(--_d) 0 0.55px, transparent 0.95px) 3px 1px / 11px 11px,
+    radial-gradient(circle at 41% 12%, var(--_d) 0 0.6px, transparent 1px) 5px 8px / 13px 13px,
+    radial-gradient(circle at 83% 47%, var(--_d) 0 0.6px, transparent 1px) 2px 9px / 17px 17px,
+    radial-gradient(circle at 12% 88%, var(--_d) 0 0.5px, transparent 0.9px) 9px 4px / 19px 19px,
+    radial-gradient(circle at 57% 59%, var(--_d) 0 0.5px, transparent 0.9px) 11px 13px / 23px 23px;
+}
+/* Paper: long faint fibres at slightly different angles plus a soft mottle. */
+html[data-ie-texture="paper"]:not([data-ie-frame])::before {
+  --_f: color-mix(in srgb, var(--ie-text) 5%, transparent);
+  background:
+    repeating-linear-gradient(87deg, transparent 0 5px, var(--_f) 5px 6px, transparent 6px 13px),
+    repeating-linear-gradient(-4deg, transparent 0 7px, var(--_f) 7px 8px, transparent 8px 19px),
+    radial-gradient(ellipse at 20% 30%, var(--_f), transparent 60%) 0 0 / 420px 360px,
+    radial-gradient(ellipse at 80% 70%, var(--_f), transparent 55%) 0 0 / 530px 410px;
+  opacity: 0.6;
+}
+
+/* ---- reply editor ------------------------------------------------------
+ * HubSpot writes its default text color (a dark grey) as an inline style on
+ * the editor and on pasted or formatted text. Inline styles beat stylesheets,
+ * so re-point only those default greys at the theme text color. Colors you
+ * pick deliberately in the editor toolbar are left alone.
+ * This must keep working in every template: do not override it in a
+ * template's theme.css. */
+html[data-ie-theme] .ProseMirror,
+html[data-ie-theme] .ProseMirror :is(
+  [style*="color: rgb(68, 68, 68)"], [style*="color: rgb(51, 51, 51)"], [style*="color: rgb(0, 0, 0)"],
+  [style*="color: rgb(33, 51, 67)"], [style*="color: rgb(45, 62, 80)"], [style*="color: rgb(20, 20, 20)"],
+  [style*="color:#444"], [style*="color: #444"], [style*="color: #333"], [style*="color: #000"]
+) {
+  color: var(--ie-text) !important;
+  caret-color: var(--ie-accent);
+}
+html[data-ie-theme] .ProseMirror [style*="background-color: rgb(255, 255, 255)"],
+html[data-ie-theme] .ProseMirror [style*="background-color: #fff"] {
+  background-color: transparent !important;
+}
+html[data-ie-theme] .ProseMirror a {
+  color: var(--ie-accent) !important;
+}
+html[data-ie-theme] .ProseMirror p.is-editor-empty::before,
+html[data-ie-theme] .ProseMirror [data-placeholder]::before {
+  color: color-mix(in srgb, var(--ie-text) 45%, var(--ie-panel)) !important;
+}

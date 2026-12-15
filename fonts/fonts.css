@@ -1,0 +1,33 @@
+/* Bundled font faces for the HubSpot page (content-script CSS).
+ * The same files are listed in core.js FONTS for the extension's own pages.
+ * Licences: INTER-LICENSE.txt, QUATTRO-LICENSE.md, SAIRA-LICENSE.txt (all SIL OFL 1.1). */
+@font-face {
+  font-family: "IE Inter";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IE Quattro";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/quattro-regular.woff2") format("woff2");
+  font-weight: 100 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IE Quattro";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/quattro-bold.woff2") format("woff2");
+  font-weight: 501 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IE Saira";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/saira-semicondensed-400.woff2") format("woff2");
+  font-weight: 100 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IE Saira";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/saira-semicondensed-600.woff2") format("woff2");
+  font-weight: 501 900;
+  font-display: swap;
+}

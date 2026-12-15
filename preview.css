@@ -1,0 +1,111 @@
+/* Mock HubSpot inbox for the template manager (preview.html).
+ * This file only gives the mock its "HubSpot after recoloring" look, using
+ * the same --ie-* variables. The theme itself (cards, corners, glow, depth,
+ * textures, template CSS) is applied by the real theme.css, not here. */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+html:not([data-ie-theme]) body { visibility: hidden; }
+body {
+  display: grid;
+  grid-template: 44px 1fr / 52px 1fr;
+  color: var(--ie-text);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow: hidden;
+  cursor: default;
+}
+a { color: var(--ie-accent); text-decoration: none; }
+h2, h3, p { margin: 0; }
+.mk-grow { flex: 1; }
+.mk-muted { color: var(--ie-muted); font-size: 12px; }
+.mk-small { font-size: 12px; display: block; }
+.mk-danger { color: var(--ie-danger); }
+
+/* top bar + nav */
+.mk-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 0 16px; color: var(--ie-shell-text); position: relative; z-index: 2; }
+.mk-logo { width: 20px; height: 20px; border-radius: 50%; border: 3.5px solid var(--ie-accent); }
+.mk-search { width: 300px; height: 26px; border-radius: 8px; display: flex; align-items: center; padding: 0 11px; font-size: 12px;
+  background: color-mix(in srgb, var(--ie-shell-text) 10%, var(--ie-shell)); color: color-mix(in srgb, var(--ie-shell-text) 65%, var(--ie-shell)); }
+.mk-ico { width: 17px; height: 17px; border-radius: 5px; background: color-mix(in srgb, var(--ie-shell-text) 32%, var(--ie-shell)); }
+.mk-avatar { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 700;
+  background: color-mix(in srgb, var(--ie-accent) 30%, var(--ie-shell)); color: var(--ie-shell-text); }
+.mk-nav { display: flex; flex-direction: column; align-items: center; gap: 15px; padding-top: 16px; position: relative; z-index: 1; }
+.mk-nav i { width: 19px; height: 19px; border-radius: 6px; background: color-mix(in srgb, var(--ie-shell-text) 36%, var(--ie-shell)); }
+.mk-nav i.on { background: var(--ie-accent); }
+
+/* inbox */
+.mk-inbox { display: grid; grid-template-columns: 172px 236px minmax(0, 1fr) 214px; min-width: 0; min-height: 0; }
+.mk-pane { min-width: 0; min-height: 0; }
+html:not([data-ie-cards]) .mk-pane { background: var(--ie-panel); border-right: 1px solid var(--ie-line); }
+
+.mk-views { padding: 14px 10px; }
+.mk-views h2 { font-size: 14px; font-weight: 650; padding: 0 7px; }
+.mk-status { font-size: 11.5px; color: var(--ie-success); margin: 3px 7px 12px; display: flex; align-items: center; gap: 6px; }
+.mk-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex: none; }
+.mk-dot.ok { background: var(--ie-success); }
+.mk-dot.bad { background: var(--ie-danger); }
+.mk-view { display: flex; justify-content: space-between; gap: 8px; padding: 5px 7px; border-radius: 6px; font-size: 12.5px; }
+.mk-view.on { background: var(--ie-soft); font-weight: 650; box-shadow: inset 2px 0 0 var(--ie-accent); }
+.mk-sep { height: 1px; background: var(--ie-line); margin: 8px 7px; }
+
+.mk-filters { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-bottom: 1px solid var(--ie-line); }
+.mk-item { padding: 10px 13px; border-bottom: 1px solid var(--ie-line); }
+.mk-item.on { background: var(--ie-accent-soft); }
+.mk-who { display: flex; justify-content: space-between; align-items: baseline; font-weight: 650; }
+.mk-who > span { display: flex; align-items: center; gap: 6px; }
+.mk-who small { font-weight: 400; color: var(--ie-muted); }
+.mk-subj { font-size: 12px; margin-top: 2px; }
+.mk-snip { font-size: 12px; color: var(--ie-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.mk-conv { display: flex; flex-direction: column; }
+.mk-hd { padding: 12px 18px; border-bottom: 1px solid var(--ie-line); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.mk-hd b { font-size: 15px; }
+.mk-hd small { display: block; color: var(--ie-muted); }
+.mk-msgs { flex: 1; min-height: 0; padding: 14px 18px; display: flex; flex-direction: column; gap: 9px; overflow: hidden; }
+.mk-m { background: var(--ie-soft); border-radius: 10px; padding: 8px 12px; max-width: 82%; align-self: flex-start; }
+.mk-m.me { align-self: flex-end; background: var(--ie-accent-soft); }
+.mk-m.note { align-self: stretch; max-width: none; background: color-mix(in srgb, var(--ie-accent-2) 10%, var(--ie-panel)); border-left: 2px solid var(--ie-accent-2); border-radius: 4px 10px 10px 4px; }
+.mk-m small { display: block; color: var(--ie-muted); font-size: 11px; margin-bottom: 2px; }
+
+.mk-compose { border-top: 1px solid var(--ie-line); padding: 8px 18px 12px; transition: background-color 0.15s; }
+.mk-compose.comment { background: color-mix(in srgb, var(--ie-accent-2) 9%, var(--ie-panel)); }
+.mk-tabs { display: flex; gap: 4px; margin-bottom: 6px; }
+.mk-tabs button { font: inherit; font-size: 12px; color: var(--ie-muted); background: none; border: 0; border-bottom: 2px solid transparent; padding: 4px 8px 5px; cursor: pointer; }
+.mk-tabs button[aria-selected="true"] { color: var(--ie-text); font-weight: 650; border-bottom-color: var(--ie-accent); }
+.ProseMirror { min-height: 56px; padding: 6px 0; outline: none; }
+.ProseMirror p { margin: 0; }
+.mk-send { display: flex; justify-content: space-between; align-items: center; }
+
+.mk-btn { font: inherit; font-size: 12px; font-weight: 600; color: var(--ie-text); background: var(--ie-panel); border: 1px solid var(--ie-line); border-radius: 8px; padding: 6px 13px; cursor: pointer; white-space: nowrap; }
+.mk-btn.sm { padding: 4px 10px; }
+.mk-btn.primary { background: var(--ie-accent); border-color: var(--ie-accent); color: var(--ie-on-accent, #fff); }
+
+.mk-side { padding: 16px 15px; }
+.mk-name { color: var(--ie-accent); font-weight: 650; font-size: 14px; }
+.mk-lbl { color: var(--ie-muted); font-size: 11.5px; margin-top: 13px; }
+.mk-chip { display: inline-block; border: 1px solid var(--ie-line); background: var(--ie-soft); border-radius: 6px; padding: 1px 7px; font-size: 11.5px; margin: 2px 4px 0 0; }
+.mk-ticket { display: flex; align-items: center; gap: 6px; font-size: 12px; margin: 5px 0; }
+.mk-tag { margin-left: auto; font-size: 10.5px; font-weight: 650; padding: 1px 7px; border-radius: 99px; }
+.mk-tag.ok { color: var(--ie-success); background: color-mix(in srgb, var(--ie-success) 14%, var(--ie-panel)); }
+.mk-tag.bad { color: var(--ie-danger); background: color-mix(in srgb, var(--ie-danger) 14%, var(--ie-panel)); }
+.mk-side .mk-btn { margin-top: 10px; }
+
+/* overlays */
+.mk-overlays { display: none; }
+[data-scene="overlays"] .mk-overlays { display: block; }
+.mk-menu { position: fixed; left: 238px; top: 92px; width: 168px; padding: 5px; border-radius: 10px; background: var(--ie-panel); border: 1px solid var(--ie-line); z-index: 5; }
+.mk-menu [role="menuitem"] { padding: 6px 10px; border-radius: 6px; font-size: 12.5px; }
+.mk-menu .on { background: var(--ie-accent-soft); font-weight: 600; }
+.mk-tip { position: fixed; right: 244px; top: 98px; padding: 5px 10px; border-radius: 6px; font-size: 11.5px; z-index: 5;
+  background: var(--ie-text); color: var(--ie-panel); text-shadow: none; }
+.mk-toast { position: fixed; right: 16px; top: 56px; width: 250px; padding: 11px 14px; border-radius: 10px; z-index: 5; display: grid; gap: 2px; font-size: 12px;
+  background: var(--ie-panel); border: 1px solid var(--ie-line); border-left: 3px solid var(--ie-accent); box-shadow: var(--ie-overlay-shadow); }
+.mk-scrim { position: fixed; inset: 0; z-index: 6; background: color-mix(in srgb, var(--ie-canvas) 35%, rgb(0 0 0 / 0.45)); display: none; }
+.mk-dialog { position: fixed; left: 50%; top: 54%; translate: -50% -50%; width: 380px; padding: 20px 22px; border-radius: 12px; z-index: 7; background: var(--ie-panel); border: 1px solid var(--ie-line); }
+.mk-dialog h3 { font-size: 16px; margin-bottom: 6px; }
+.mk-dialog p { color: var(--ie-muted); margin-bottom: 14px; }
+.mk-field { border: 1px solid var(--ie-line); background: var(--ie-soft); border-radius: 8px; padding: 7px 11px; margin-bottom: 16px; }
+.mk-actions { display: flex; align-items: center; gap: 8px; }
+
+/* gallery thumbnails: nothing reacts */
+[data-mini] body { pointer-events: none; }

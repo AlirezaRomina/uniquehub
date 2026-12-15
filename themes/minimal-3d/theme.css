@@ -1,0 +1,62 @@
+/* 3D Modern Minimalist: template-specific styling.
+ * The layered card shadows come from "elevation" in theme.json (shared
+ * theme.css paints them in the gap). This file adds the surface finish:
+ * bevels, inner highlights and buttons that press down. Scoped to the
+ * template id, so it also applies to "my templates" based on it.
+ */
+
+/* Canvas: lit from above, a touch darker toward the bottom. */
+html[data-ie-theme="minimal-3d"]:not([data-ie-frame]) body {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--ie-canvas) 70%, #fff), var(--ie-canvas) 38%, color-mix(in srgb, var(--ie-canvas) 95%, #000)) !important;
+  background-attachment: fixed !important;
+}
+html[data-ie-theme="minimal-3d"][data-ie-cards] [data-test-id="inbox-container"] {
+  background: transparent !important;
+}
+
+/* Cards: satin surface (lighter at the top) with a bevel. The inner top
+ * highlight and the faint bottom edge make the card read as a raised slab. */
+html[data-ie-theme="minimal-3d"] [data-ie-pane] {
+  --ie-panel-fill: linear-gradient(180deg, color-mix(in srgb, var(--ie-panel) 55%, #fff), var(--ie-panel) 140px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 0 0 1px rgb(255 255 255 / 0.45),
+    inset 0 -1px 0 color-mix(in srgb, var(--ie-shadow) 10%, transparent);
+}
+
+/* Top bar and nav sit above the page with a soft lip. */
+html[data-ie-theme="minimal-3d"] [data-test-id="hs-global-toolbar"] {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ie-shell-text) 14%, transparent),
+    0 1px 0 color-mix(in srgb, var(--ie-shadow) 30%, transparent),
+    0 6px 16px -6px color-mix(in srgb, var(--ie-shadow) 35%, transparent);
+}
+html[data-ie-theme="minimal-3d"] [data-test-id="hs-vertical-nav"] {
+  box-shadow: inset -1px 0 0 color-mix(in srgb, var(--ie-shell-text) 8%, transparent);
+}
+
+/* Buttons: slightly raised, and they press down on click. */
+html[data-ie-theme="minimal-3d"] :is([data-button-use="primary"], [data-button-use="secondary"], [data-button-use="tertiary"], [data-button-use="tertiary-light"]) {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 -1px 0 color-mix(in srgb, var(--ie-shadow) 16%, transparent),
+    0 1px 2px color-mix(in srgb, var(--ie-shadow) 22%, transparent),
+    0 3px 7px -3px color-mix(in srgb, var(--ie-shadow) 30%, transparent) !important;
+}
+html[data-ie-theme="minimal-3d"] :is([data-button-use="primary"], [data-button-use="secondary"], [data-button-use="tertiary"], [data-button-use="tertiary-light"]):active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--ie-shadow) 28%, transparent),
+    0 0 0 color-mix(in srgb, var(--ie-shadow) 0%, transparent) !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-ie-theme="minimal-3d"][data-ie-motion] :is([data-button-use="primary"], [data-button-use="secondary"], [data-button-use="tertiary"], [data-button-use="tertiary-light"]) {
+    transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+  }
+}
+
+/* Menus and dialogs: a hairline highlight on top of the layered shadow. */
+html[data-ie-theme="minimal-3d"] :is([role="dialog"], [role="menu"], [role="listbox"]) {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), var(--ie-overlay-shadow) !important;
+}

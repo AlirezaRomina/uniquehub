@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HubSpot Skin · Template manager</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="bar">
+    <a class="brand" href="#" aria-label="HubSpot Skin, all templates">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-text"><strong>HubSpot Skin</strong><span>Template manager</span></span>
+    </a>
+    <span class="grow"></span>
+    <span class="status" id="status" role="status" aria-live="polite"></span>
+    <button class="btn ghost" id="importBtn" type="button">Import</button>
+    <button class="btn ghost" id="exportAllBtn" type="button" title="Download all of my templates as one JSON file">Export mine</button>
+    <label class="power">
+      <span>Theme on</span>
+      <input type="checkbox" role="switch" id="enabled" class="switch">
+    </label>
+  </header>
+
+  <div id="content" tabindex="-1">
+    <!-- ============================ gallery ============================ -->
+    <main id="gallery" class="gallery">
+      <div class="hero">
+        <div>
+          <h1>Templates</h1>
+          <p>Pick one to apply it to your open HubSpot tabs. Customise any of them and keep your versions.</p>
+        </div>
+        <div class="tools">
+          <div class="search">
+            <label class="sr" for="search">Search templates</label>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.5 3.5"/></svg>
+            <input type="search" id="search" placeholder="Search templates" autocomplete="off">
+          </div>
+          <div class="chips" role="radiogroup" aria-label="Filter templates" id="filters">
+            <button type="button" role="radio" aria-checked="true" data-filter="all">All</button>
+            <button type="button" role="radio" aria-checked="false" data-filter="fav">Favourites</button>
+            <button type="button" role="radio" aria-checked="false" data-filter="mine">Mine</button>
+            <button type="button" role="radio" aria-checked="false" data-filter="dark">Dark</button>
+            <button type="button" role="radio" aria-checked="false" data-filter="light">Light</button>
+          </div>
+        </div>
+      </div>
+      <ul class="grid" id="grid" aria-label="Templates"></ul>
+      <p class="empty" id="empty" hidden>No templates match. <button type="button" class="link" id="clearFilters">Clear search and filters</button></p>
+    </main>
+
+    <!-- ============================ editor ============================= -->
+    <main id="editor" class="editor" hidden>
+      <aside class="panel" aria-label="Template settings">
+        <div class="panel-head">
+          <a class="back" href="#">← All templates</a>
+          <div class="title-row">
+            <h1 id="edName">Template</h1>
+            <button class="star" id="edFav" type="button" aria-pressed="false" aria-label="Favourite">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2.6 2.3 4.7 5.2.7-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.7z"/></svg>
+            </button>
+          </div>
+          <div class="tags" id="edTags"></div>
+          <div class="actions">
+            <button class="btn primary" id="edSaveAs" type="button">Save as my template</button>
+            <button class="btn" id="edRename" type="button">Rename</button>
+            <button class="btn" id="edRevert" type="button">Revert to original</button>
+            <button class="btn" id="edExport" type="button">Export</button>
+            <button class="btn danger" id="edDelete" type="button">Delete</button>
+          </div>
+          <p class="note" id="edNote"></p>
+        </div>
+        <form id="fields" class="fields" autocomplete="off"></form>
+      </aside>
+
+      <section class="stage" aria-label="Live preview">
+        <div class="stage-head">
+          <div>
+            <h2>Live preview</h2>
+            <p>A mock of the inbox, styled by the same rules as HubSpot. Your open HubSpot tabs update too.</p>
+          </div>
+          <div class="chips" role="radiogroup" aria-label="Preview scene" id="scenes">
+            <button type="button" role="radio" aria-checked="true" data-scene="inbox">Inbox</button>
+            <button type="button" role="radio" aria-checked="false" data-scene="overlays">Menus and dialogs</button>
+          </div>
+        </div>
+        <div class="frame-wrap" id="frameWrap">
+          <iframe id="frame" src="preview.html" title="Preview of the template on a mock HubSpot inbox"></iframe>
+        </div>
+        <p class="off-note" id="offNote" hidden>The theme is switched off, so HubSpot shows its normal look. Turn on “Theme on” to apply it.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- card menu -->
+  <div id="menu" class="menu" popover role="menu" aria-label="Template actions"></div>
+
+  <!-- name / confirm dialog -->
+  <dialog id="dlg" class="dlg" aria-labelledby="dlgTitle">
+    <form method="dialog" id="dlgForm">
+      <h2 id="dlgTitle"></h2>
+      <p id="dlgText"></p>
+      <label id="dlgField" class="dlg-field"><span id="dlgLabel">Name</span><input type="text" id="dlgInput" maxlength="40" required></label>
+      <div class="dlg-actions">
+        <button class="btn" type="button" id="dlgCancel">Cancel</button>
+        <button class="btn primary" type="submit" id="dlgOk">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+
+  <script src="core.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

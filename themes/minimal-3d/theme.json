@@ -13,6 +13,7 @@
   "success": "#257a36",
   "shell": "#232a36",
   "shellText": "#f2f4f8",
+  "fixContrast": true,
   "font": "inter",
   "cards": true,
   "corners": "round",

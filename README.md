@@ -98,6 +98,10 @@ them. Instead:
   labels the four inbox panes so the shared `theme.css` can lay them out as cards.
 - `core.js` holds the theme schema. The editor's controls are generated from it, and it converts
   each theme into CSS variables and attributes on `<html>`.
+- `guard.js` handles colours no stylesheet controls, mostly emails with their own inline colours.
+  It compares every piece of text with the colour really behind it and fixes what falls below a
+  readable contrast: greys become the theme's text colour, coloured text keeps its hue and gets
+  lighter or darker, and white boxes turn into a dark surface on dark themes.
 - Most changes are only variables and attributes, so sliders stay smooth. The expensive recolour
   reruns only when a colour, dark mode or the font changes.
 
@@ -106,8 +110,9 @@ themes/           the templates (index.json lists them)
 core.js           theme schema, fonts, template loader, saved state and its migration
 engine.js         recolours HubSpot's stylesheets into the active theme
 bridge.js         passes settings to the page and labels the inbox panes
+guard.js          keeps text readable where emails or HubSpot bring their own colours
 theme.css         shared layout, cards, corners, depth, effects
-background.js     converts saved themes when the extension updates
+background.js     converts saved themes on update, paints the toolbar icon in the theme's colours
 options.*         template manager        preview.*   its mock inbox
 popup.*           toolbar switcher        icons/      extension icons
 fonts/            bundled fonts and their licences
@@ -140,10 +145,19 @@ HubSpot-like test page running the real engine. Edits in one show up live in the
   a detail. Please open an issue with a screenshot (hide any customer data first).
 - The top bar and left navigation must stay dark in every template: their icon colours come from a
   stylesheet the extension deliberately leaves alone.
+- Dark templates darken white areas inside emails so the text stays readable. A dark logo drawn
+  for a white background can then be hard to see. Switch **Readable text guard** off in the editor
+  to see emails in their original colours.
 - With notched corners, anything that would stick out of a card is clipped. Switch **Corner
   style** to Round if a menu gets cut off.
 
 ## Changelog
+
+### 0.5
+- Readable text guard: email text and other text with its own colours now stays readable in every
+  template, whatever is behind it. White areas that ignored dark templates (selected rows, side
+  panels, boxes inside emails) follow the theme. On by default, with a switch in the editor.
+- The toolbar icon takes the colours of the active template, and turns grey when the theme is off.
 
 ### 0.4
 - Template manager: gallery with live previews, editor with a live mock, favourites, search,

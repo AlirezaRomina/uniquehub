@@ -65,6 +65,7 @@
     { key: 'success', group: 'colours', type: 'color', label: 'Success', hint: 'Confirmations and online status', def: (t) => (t.dark ? '#4ade80' : '#1f8a4c') },
     { key: 'shell', group: 'colours', type: 'color', label: 'Top bar and nav', hint: 'Keep this dark: HubSpot draws light icons on it', def: '#1d2b22' },
     { key: 'shellText', group: 'colours', type: 'color', label: 'Top bar and nav text', hint: 'Icons and labels', def: '#eef3ea' },
+    { key: 'fixContrast', group: 'colours', type: 'toggle', label: 'Readable text guard', hint: 'On HubSpot: fixes text that ends up too close to its background, such as emails with their own colours or areas that stay white', def: true },
 
     { key: 'font', group: 'type', type: 'select', label: 'Typeface', hint: 'Bundled with the extension, nothing loads from the web', def: 'inter',
       options: () => Object.entries(FONTS).map(([value, f]) => ({ value, label: f.label })) },
@@ -152,6 +153,7 @@
       'data-ie-scan': t.scanlines > 0 ? '' : null,
       'data-ie-texture': t.texture !== 'none' ? t.texture : null,
       'data-ie-motion': t.motion ? '' : null,
+      'data-ie-guard': t.fixContrast ? '' : null,
     };
   }
 

@@ -20,8 +20,11 @@ engine.js      runs in HubSpot's own JS world. Recolors HubSpot's same-origin st
                the palette, sets the attributes and variables on <html>, injects the template CSS
 bridge.js      isolated world. Reads chrome.storage.local, fetches the template's theme.css, hands
                a config to engine.js via localStorage + <html data-ie-request>. Tags the inbox panes
+guard.js       isolated world, after bridge.js. Readability guard: measures text against what is
+               really behind it and labels what fails (data-ie-fg, data-ie-bg). See constraints
 theme.css      shared layout/effects for every template (cards, corners, glow, textures, editor fix)
-background.js  migrates saved state on install/update
+background.js  migrates saved state on install/update; paints the toolbar icon in the active
+               template's colours
 options.*      template manager (gallery + editor). Controls are generated from FIELDS
 preview.*      mock inbox used by the manager. Loads the real theme.css + the template's theme.css
 popup.*        quick switcher
@@ -46,6 +49,7 @@ Defined once in `FIELDS` in core.js. Every field has a default, so old saved the
 | `accent`, `accent2` | hex | accent replaces HubSpot orange; accent2 is focus rings, edge glow, grid tint |
 | `danger`, `success` | hex | HubSpot's reds and greens are mapped to these |
 | `shell`, `shellText` | hex | top bar + left nav. **Shell must stay dark** (see constraints) |
+| `fixContrast` | bool | readability guard (guard.js). Keep it `true` unless the description says otherwise |
 | `font` | key of `FONTS` | `inter`, `quattro`, `saira`, `system`, `mono`, `lexend` |
 | `cards` | bool | inbox panes as separate cards |
 | `corners` | `round` \| `notched` | notched cuts top-left and bottom-right at 45° |
@@ -65,7 +69,7 @@ On the page these become `--ie-*` variables (`--ie-canvas`, `--ie-panel`, `--ie-
 `--ie-radius`, `--ie-gap`, `--ie-bw`, `--ie-font`, …) and attributes on `<html>`:
 `data-ie-theme="<template id>"`, `data-ie-scheme`, `data-ie-cards`, `data-ie-corners`,
 `data-ie-outline`, `data-ie-elev`, `data-ie-glow`, `data-ie-edge`, `data-ie-scan`,
-`data-ie-texture`, `data-ie-motion`, and `data-ie-frame` in embedded frames.
+`data-ie-texture`, `data-ie-motion`, `data-ie-guard`, and `data-ie-frame` in embedded frames.
 A user's own template keeps `base: "<template id>"`, so `data-ie-theme` and the template's
 theme.css still apply to it.
 
@@ -153,6 +157,15 @@ theme.css still apply to it.
   absolutely positioned parts. That is why card shadows/glow are background layers in the pane's
   border area and the outline is an `outline`, not pseudo-elements. Notched corners use `clip-path`
   on the pane, which also clips anything that would stick out of it.
+- **Colours that never pass through a stylesheet are guard.js's job.** Emails carry inline colours
+  (black text, white boxes, `<font color>`), and some HubSpot surfaces stay white on dark themes.
+  Do not chase these with selectors. guard.js compares each text colour with its real backdrop and
+  labels failures: `data-ie-fg` (text; `--ie-fg` holds the replacement) and `data-ie-bg` (a light
+  surface on a dark theme; `"clear"` for inline highlights). It skips the top bar, the nav, images,
+  SVG and anything `contenteditable`, and it switches transitions off (`data-ie-probe`) while it
+  measures: a colour read mid-transition gives a wrong verdict. A template must not style
+  `[data-ie-fg]`, `[data-ie-bg]` or `[data-ie-probe]`. Test changes with the email cases in
+  dev-hubspot-mock.html, in a dark and a light template.
 - **No `scrollbar-width: thin`.**
 - **No web requests at runtime**, no copyrighted assets.
 - When a CSS decision is not obvious, use the modern-web-guidance skill if it is installed.

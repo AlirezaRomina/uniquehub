@@ -89,6 +89,15 @@
               <div class="sc-g1">
                 <div class="sc-g2">Is there a fast way to move the photos?</div>
                 <div class="sc-g2">Yes, <a class="sc-i3" href="#">see this guide</a>.</div>
+                <!-- emails: inline colours the engine never sees. guard.js must keep every line readable -->
+                <div id="mail-sent" style="font-family: Arial; font-size: 11pt; color: rgb(68, 68, 68);"><p><span style="color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);">Sent from the editor: inline grey on an inline white span.</span></p></div>
+                <div id="mail-font"><font color="#000000">Black font tag.</font> <span style="color:#1f1f1f">Near-black span.</span> <a href="#" style="color:#0563c1">Classic blue link</a> <span style="color:#c00000">dark red</span> <span style="background-color: yellow; color: #000">highlighted</span></div>
+                <table id="mail-table" bgcolor="#ffffff" width="420" cellpadding="8"><tr><td style="color:#222">White table, dark text. <span>Plain child.</span> <a href="#" style="background:#1a73e8;color:#fff;padding:4px 10px">Brand button</a></td></tr></table>
+                <div id="mail-white" style="background:#fff;padding:8px;width:420px">White box, no text colour of its own.</div>
+                <div id="mail-dark" style="background:#101418;color:#fff;padding:8px;width:420px">Dark box with white text. <span style="color:#2a2a2a">Dark grey on dark.</span></div>
+                <div id="mail-shadow"></div>
+                <div id="row-white" style="background:#ffffff;width:300px;padding:6px 10px">Selected row that stayed white <span id="knob" style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#fff;border:1px solid #999"></span></div>
+                <button id="btn-off" disabled style="color:#bbb;background:#eee;border:0;padding:4px 10px">Disabled</button>
                 <p><span class="sc-i4">Urgent</span> <span class="sc-i5">Closed</span> <span class="sc-i1">Error text</span> <span class="sc-i2">Success text</span></p>
               </div>
               <div class="sc-g3">
@@ -113,6 +122,11 @@
   <script src="core.js"></script>
   <script>window.IE_SKIN.registerFonts(document);</script>
   <script src="bridge.js"></script>
+  <script>
+    // an email rendered inside a shadow root: page stylesheets do not reach in
+    document.getElementById('mail-shadow').attachShadow({ mode: 'open' }).innerHTML = '<div style="color:#333">Shadow-root email, dark grey text. <b style="color:#000;background:#fff;display:block;width:300px;padding:6px">White block inside</b></div>';
+  </script>
+  <script src="guard.js"></script>
   <script>
     // HubSpot adds rules later through insertRule: the engine must recolor those too
     setTimeout(() => {

@@ -192,3 +192,22 @@ html[data-ie-theme] .ProseMirror p.is-editor-empty::before,
 html[data-ie-theme] .ProseMirror [data-placeholder]::before {
   color: color-mix(in srgb, var(--ie-text) 45%, var(--ie-panel)) !important;
 }
+
+/* ---- readability guard -------------------------------------------------
+ * guard.js measures text against what is really behind it and labels what
+ * fails: emails with their own inline colours, surfaces that stay white.
+ * data-ie-fg: text to re-colour (--ie-fg is set by guard.js; without it the
+ * theme text colour). data-ie-bg: a light surface on a dark theme.
+ * Off when the theme's "Readable text guard" is off. */
+html[data-ie-guard] [data-ie-fg] {
+  color: var(--ie-fg, var(--ie-text)) !important;
+}
+html[data-ie-guard][data-ie-scheme="dark"] [data-ie-bg] {
+  background-color: var(--ie-soft) !important;
+}
+html[data-ie-guard][data-ie-scheme="dark"] [data-ie-bg="clear"] {
+  background-color: transparent !important;
+}
+[data-ie-probe] {
+  transition: none !important;
+}

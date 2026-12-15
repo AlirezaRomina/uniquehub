@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "HubSpot Skin",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Template manager and custom themes for the HubSpot app, with live editing.",
   "permissions": [
     "storage"
@@ -46,7 +46,8 @@
       ],
       "js": [
         "core.js",
-        "bridge.js"
+        "bridge.js",
+        "guard.js"
       ],
       "run_at": "document_start",
       "all_frames": true,
